@@ -1,116 +1,80 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '../config/site';
+import { Brand } from './Brand';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('#top');
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setMobileOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+    const sections = [...siteConfig.navLinks.map((link) => link.href), '#contact']
+      .map((href) => document.querySelector(href));
+    function update() {
+      setScrolled(window.scrollY > 15);
+      const current = sections.findLast((section) => section && section.getBoundingClientRect().top <= 110);
+      setActive(current ? '#' + current.id : '#top');
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        close();
+        toggle.current?.focus();
+      }
+    }
+    window.addEventListener('keydown', escape);
+    window.addEventListener('resize', close);
+    return () => {
+      window.removeEventListener('keydown', escape);
+      window.removeEventListener('resize', close);
+    };
+  }, [mobileOpen]);
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-slate-200/90 bg-white/95 shadow-[0_6px_24px_-12px_rgba(26,30,78,0.12)] backdrop-blur-md'
-          : 'border-b border-slate-100 bg-white/95 backdrop-blur-sm'
-      }`}
+      className={`site-header${scrolled || mobileOpen ? ' solid' : ''}`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Official uploaded logo without modifications */}
-        <a
-          href="#top"
-          aria-label={`${siteConfig.companyName} home`}
-          className="inline-flex shrink-0 items-center rounded-lg py-1 transition-opacity hover:opacity-90"
-        >
-          <img
-            src={siteConfig.logoPath}
-            alt={siteConfig.logoAlt}
-            width={180}
-            height={60}
-            className="h-12 w-auto object-contain sm:h-14"
-          />
+      <div className="container-main header-inner">
+        <Brand onClick={close} />
+        <a className="button button-dark header-contact" href="#contact" onClick={close}>
+          Let’s talk <ArrowUpRight size={18} />
         </a>
-
-        {/* Desktop navigation */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 lg:flex">
-          {siteConfig.navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-[#334155] transition-colors hover:bg-slate-50 hover:text-[#1A1E4E]"
-            >
-              {link.label}
+        <button
+          ref={toggle}
+          type="button"
+          className="menu-toggle"
+          aria-expanded={mobileOpen}
+          aria-controls="site-nav"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? <X /> : <Menu />}
+        </button>
+        <nav id="site-nav" className={mobileOpen ? 'open' : ''} aria-label="Main">
+          {siteConfig.navLinks.map(({ label, href }) => (
+            <a key={href} href={href} aria-current={active === href ? 'location' : undefined} onClick={close}>
+              {label}
             </a>
           ))}
         </nav>
-
-        {/* Desktop CTA & Mobile Trigger */}
-        <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            className="hidden items-center gap-1.5 rounded-full bg-[#1A1E4E] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D9488] hover:shadow-md sm:inline-flex"
-          >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1A1E4E] transition-colors hover:border-teal-300 hover:bg-teal-50/40 lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
       </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="border-t border-slate-200 bg-white px-4 pb-6 pt-3 shadow-lg lg:hidden"
-        >
-          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
-            {siteConfig.navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-medium text-[#1A1E4E] transition-colors hover:bg-teal-50/60 hover:text-[#0D9488]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-3">
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-teal-gradient px-5 py-3 text-sm font-semibold text-white shadow-sm"
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
+      {mobileOpen && <button className="menu-shade" aria-label="Dismiss menu" onClick={close} tabIndex={-1} />}
     </header>
   );
 }
