@@ -11,6 +11,7 @@ export function Hero() {
         height="852"
         alt=""
         fetchPriority="high"
+        decoding="sync"
       />
       <div className="container-main hero-inner">
         <div className="hero-copy">

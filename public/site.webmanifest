@@ -1,0 +1,17 @@
+{
+  "name": "Build Run Time",
+  "short_name": "Build Run Time",
+  "description": "Design and development studio building websites, mobile apps, brand identities, custom software, and automation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e3f2ff",
+  "icons": [
+    {
+      "src": "/images/logo-mark.png",
+      "sizes": "1024x682",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

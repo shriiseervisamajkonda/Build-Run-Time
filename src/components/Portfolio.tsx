@@ -53,7 +53,7 @@ export function Portfolio({ onInquireSimilar }: PortfolioProps) {
               onClick={() => setSelected(project)}
             >
               <span className="project-art">
-                <img src={project.imageUrl} width="510" height="510" alt="" loading="lazy" />
+                <img src={project.imageUrl} width="510" height="510" alt={project.alt} loading="lazy" decoding="async" />
               </span>
               <span className="project-title">{project.title}<ArrowUpRight size={22} /></span>
               <span className="project-scope">{project.scope}</span>
@@ -76,7 +76,7 @@ export function Portfolio({ onInquireSimilar }: PortfolioProps) {
         </button>
         {selected && (
           <div className="dialog-layout">
-            <img src={selected.imageUrl} alt={selected.alt} width="510" height="510" />
+            <img src={selected.imageUrl} alt={selected.alt} width="510" height="510" decoding="async" />
             <div className="dialog-info">
               <p className="eyebrow">{selected.scope}</p>
               <h3 id="project-name">{selected.title}</h3>

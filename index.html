@@ -3,23 +3,255 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Build Run Time | Design &amp; Development Studio</title>
+    <title>Build Run Time | Web, Mobile App &amp; Digital Creative Agency</title>
     <meta
       name="description"
-      content="Build Run Time is a design and development studio for startups and growing businesses. Explore our websites, mobile apps, branding and custom software."
+      content="Build Run Time is a design and development studio for startups and growing businesses. Websites, full-stack web apps, mobile apps, UI/UX, branding, motion, and automation."
+    />
+    <meta
+      name="keywords"
+      content="Build Run Time, web development agency, full-stack web apps, mobile app development, UI/UX design, brand identity, graphic design, video and motion graphics, custom software, workflow automation"
+    />
+    <meta name="author" content="Build Run Time" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#e3f2ff" />
-    <meta property="og:title" content="Build Run Time | Design &amp; Development Studio" />
+
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" type="image/png" href="/images/logo-mark.png" />
+    <link rel="apple-touch-icon" href="/images/logo-mark.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/orbit.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Build Run Time" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta
+      property="og:title"
+      content="Build Run Time | Web, Mobile App &amp; Digital Creative Agency"
+    />
     <meta
       property="og:description"
-      content="We design and build websites, apps and brand identities for startups and growing businesses."
+      content="We design and develop websites, mobile apps, brand identities, custom software, and automation for startups and growing businesses."
     />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href="/images/logo-mark.png" />
-    <link rel="preload" as="image" href="/images/orbit.webp" />
+    <meta property="og:image" content="__SITE_URL__/images/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Build Run Time — Design and Development Studio preview"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Build Run Time | Web, Mobile App &amp; Digital Creative Agency"
+    />
+    <meta
+      name="twitter:description"
+      content="Websites, full-stack web apps, mobile apps, UI/UX, branding, motion graphics, and digital automation."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/images/og-cover.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Build Run Time — Design and Development Studio preview"
+    />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "__SITE_URL__/#organization",
+            "name": "Build Run Time",
+            "url": "__SITE_URL__/",
+            "email": "mailto:hello@buildruntime.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/images/logo-mark.png",
+              "width": 1024,
+              "height": 682
+            },
+            "image": "__SITE_URL__/images/og-cover.jpg",
+            "description": "Build Run Time is an independent IT and digital creative studio building websites, full-stack web applications, mobile apps, UI/UX design, brand identities, motion graphics, custom software, and automation.",
+            "areaServed": "Worldwide",
+            "knowsAbout": [
+              "Website Development",
+              "Full-Stack Web Development",
+              "Mobile App Development",
+              "UI/UX Design",
+              "Graphic Design",
+              "Brand Identity Design",
+              "Video Editing and Motion Graphics",
+              "Custom Software Development",
+              "Digital Solutions and Automation"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Digital & Technology Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Web development",
+                    "description": "Fast, responsive websites, landing pages, and online stores that are easy to update."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Mobile app development",
+                    "description": "iOS and Android apps, from the first prototype to the version you publish."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "UI/UX design",
+                    "description": "User flows, interactive prototypes, and design systems that make your product easier to use."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Brand identity",
+                    "description": "Logos, color palettes, typography, and brand guidelines for a consistent look."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Video & motion",
+                    "description": "Product demos, short videos, and motion graphics for launches and social channels."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Automation",
+                    "description": "Connected tools that handle repetitive work like lead routing, reports, and reminders."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Full-stack web apps",
+                    "description": "Customer portals, dashboards, and subscription products with custom APIs and databases."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Graphic design",
+                    "description": "Pitch decks, campaign graphics, and social templates your team can keep using."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Custom software",
+                    "description": "Internal tools and desktop software built around how your team works."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "Build Run Time",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "__SITE_URL__/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "__SITE_URL__/#webpage",
+            "url": "__SITE_URL__/",
+            "name": "Build Run Time | Web, Mobile App & Digital Creative Agency",
+            "description": "Build Run Time is a design and development studio for startups and growing businesses. Websites, full-stack web apps, mobile apps, UI/UX, branding, motion, and automation.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "__SITE_URL__/#website"
+            },
+            "about": {
+              "@id": "__SITE_URL__/#organization"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/images/og-cover.jpg",
+              "width": 1200,
+              "height": 630
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Build Run Time — We build digital experiences.</h1>
+        <p>
+          Build Run Time is an independent design and development studio for startups and growing
+          businesses. We design and develop websites, mobile apps, brand identities, custom
+          software, and workflow automation.
+        </p>
+        <section>
+          <h2>Our services</h2>
+          <ul>
+            <li><strong>Web development:</strong> Fast, responsive websites, landing pages, and online stores that are easy to update.</li>
+            <li><strong>Full-stack web apps:</strong> Customer portals, dashboards, and subscription products with custom APIs and databases.</li>
+            <li><strong>Mobile app development:</strong> iOS and Android apps, from the first prototype to the version you publish.</li>
+            <li><strong>UI/UX design:</strong> User flows, interactive prototypes, and design systems that make your product easier to use.</li>
+            <li><strong>Brand identity:</strong> Logos, color palettes, typography, and brand guidelines for a consistent look.</li>
+            <li><strong>Graphic design:</strong> Pitch decks, campaign graphics, and social templates your team can keep using.</li>
+            <li><strong>Video &amp; motion:</strong> Product demos, short videos, and motion graphics for launches and social channels.</li>
+            <li><strong>Custom software:</strong> Internal tools and desktop software built around how your team works.</li>
+            <li><strong>Automation:</strong> Connected tools that handle repetitive work like lead routing, reports, and reminders.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Our process</h2>
+          <ol>
+            <li><strong>Discover:</strong> We talk through your idea, who it’s for, and what a successful launch looks like.</li>
+            <li><strong>Plan:</strong> We agree on the scope and timeline, then sketch how the key parts will work.</li>
+            <li><strong>Build:</strong> You review the designs and try working versions as we develop, test, and refine.</li>
+            <li><strong>Launch:</strong> We go live, show your team how to manage the product, and help with updates.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <p>Email us at <a href="mailto:hello@buildruntime.com">hello@buildruntime.com</a>.</p>
+        </section>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

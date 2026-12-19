@@ -1,13 +1,17 @@
 export const siteConfig = {
   companyName: 'Build Run Time',
+  siteUrl:
+    import.meta.env.VITE_SITE_URL ||
+    'https://buildruntimes.vercel.app',
   logoMarkPath: '/images/logo-mark.png',
   heroVisualPath: '/images/orbit.webp',
+  ogImagePath: '/images/og-cover.jpg',
 
   // Verify the inbox before launch. Leave the WhatsApp number blank to hide that channel.
   email: 'hello@buildruntime.com',
   whatsappNumber: '', // Digits only, including country code
   // Optional JSON POST destination. Otherwise the inquiry opens as an email draft.
-  formEndpoint: '',
+  formEndpoint: import.meta.env.VITE_CRM_INQUIRY_URL?.trim() || '',
 
   navLinks: [
     { label: 'Home', href: '#top' },
