@@ -1,31 +1,31 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { siteConfig } from '../config/site';
 import { Brand } from './Brand';
 
 export function Navbar() {
+  const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('#top');
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => setMobileOpen(false);
+  const isHome = pathname === '/';
 
   useEffect(() => {
-    const sections = [...siteConfig.navLinks.map((link) => link.href), '#contact']
-      .map((href) => document.querySelector(href));
     function update() {
       setScrolled(window.scrollY > 15);
-      const current = sections.findLast((section) => section && section.getBoundingClientRect().top <= 110);
-      setActive(current ? '#' + current.id : '#top');
     }
     update();
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
     return () => {
       window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
     };
   }, []);
+
+  useEffect(() => {
+    close();
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -45,16 +45,23 @@ export function Navbar() {
 
   return (
     <header
-      className={`site-header${scrolled || mobileOpen ? ' solid' : ''}`}
+      className={`site-header${!isHome || scrolled || mobileOpen ? ' solid' : ''}`}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
       <div className="container-main header-inner">
         <Brand onClick={close} />
-        <a className="button button-dark header-contact" href="#contact" onClick={close}>
-          Let’s talk <ArrowUpRight size={18} />
-        </a>
+
+        <div className="header-actions">
+          <Link className="header-ghost-link" to="/contact" onClick={close}>
+            Contact
+          </Link>
+          <Link className="button button-primary header-contact" to="/contact" onClick={close}>
+            Start a project <ArrowRight size={16} />
+          </Link>
+        </div>
+
         <button
           ref={toggle}
           type="button"
@@ -66,12 +73,16 @@ export function Navbar() {
         >
           {mobileOpen ? <X /> : <Menu />}
         </button>
+
         <nav id="site-nav" className={mobileOpen ? 'open' : ''} aria-label="Main">
           {siteConfig.navLinks.map(({ label, href }) => (
-            <a key={href} href={href} aria-current={active === href ? 'location' : undefined} onClick={close}>
+            <NavLink key={href} to={href} end={href === '/'} onClick={close}>
               {label}
-            </a>
+            </NavLink>
           ))}
+          <Link className="nav-mobile-cta" to="/contact" onClick={close}>
+            Start a project <ArrowRight size={16} />
+          </Link>
         </nav>
       </div>
       {mobileOpen && <button className="menu-shade" aria-label="Dismiss menu" onClick={close} tabIndex={-1} />}

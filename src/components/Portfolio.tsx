@@ -1,22 +1,17 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import {
-  portfolioCategories,
-  portfolioProjects,
-  type PortfolioCategory,
-  type PortfolioProject,
-} from '../data/portfolio';
-import type { ServiceId } from '../data/services';
+import { Link } from 'react-router-dom';
+import { useSiteContent, type DynamicPortfolioItem } from '../context/SiteContentContext';
+import { portfolioCategories, type PortfolioCategory } from '../data/portfolio';
 
-interface PortfolioProps {
-  onInquireSimilar: (service: ServiceId) => void;
-}
-
-export function Portfolio({ onInquireSimilar }: PortfolioProps) {
+export function Portfolio() {
+  const { portfolioSection } = useSiteContent();
   const [category, setCategory] = useState<PortfolioCategory>('All');
-  const [selected, setSelected] = useState<PortfolioProject>();
+  const [selected, setSelected] = useState<DynamicPortfolioItem>();
   const dialog = useRef<HTMLDialogElement>(null);
-  const projects = portfolioProjects.filter((item) => category === 'All' || item.category === category);
+
+  const visibleProjects = portfolioSection.items.filter((item) => item.visible !== false);
+  const projects = visibleProjects.filter((item) => category === 'All' || item.category === category);
 
   useEffect(() => {
     if (selected) dialog.current?.showModal();
@@ -27,8 +22,8 @@ export function Portfolio({ onInquireSimilar }: PortfolioProps) {
       <div className="container-main">
         <div className="section-row">
           <div>
-            <p className="eyebrow">Concept portfolio</p>
-            <h2 id="work-title" className="section-title">Selected work<span>.</span></h2>
+            <p className="eyebrow">{portfolioSection.eyebrow}</p>
+            <h2 id="work-title" className="section-title">{portfolioSection.title}<span>.</span></h2>
           </div>
           <div className="filters" role="group" aria-label="Filter projects">
             {portfolioCategories.map((label) => (
@@ -81,18 +76,15 @@ export function Portfolio({ onInquireSimilar }: PortfolioProps) {
               <p className="eyebrow">{selected.scope}</p>
               <h3 id="project-name">{selected.title}</h3>
               <p>{selected.summary}</p>
-              <a
-                href="#contact"
+              <Link
+                to={`/contact?service=${encodeURIComponent(selected.service)}`}
                 className="button button-primary"
-                onClick={() => {
-                  dialog.current?.close();
-                  onInquireSimilar(selected.service);
-                }}
+                onClick={() => dialog.current?.close()}
               >
                 Start a similar project <ArrowUpRight size={18} />
-              </a>
+              </Link>
               {selected.projectUrl && (
-                <a className="text-link" href={selected.projectUrl} target="_blank" rel="noreferrer">
+                <a className="text-link" href={selected.projectUrl} target="_blank" rel="noopener noreferrer">
                   Visit project <ArrowUpRight size={18} />
                 </a>
               )}

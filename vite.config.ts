@@ -42,4 +42,7 @@ function seoUrlPlugin(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), seoUrlPlugin()],
-})
+  build: {
+    sourcemap: false,
+  },
+});
