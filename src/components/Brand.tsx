@@ -1,12 +1,16 @@
+import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/site';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export function Brand({ onClick }: { onClick?: () => void }) {
+  const { brand } = useSiteContent();
+
   return (
-    <a href="#top" onClick={onClick} className="brand" aria-label={siteConfig.companyName + ' home'}>
+    <Link to="/" onClick={onClick} className="brand" aria-label={brand.companyName + ' home'}>
       <span className="brand-mark">
         <img src={siteConfig.logoMarkPath} alt="" width="1024" height="682" />
       </span>
-      {siteConfig.companyName}
-    </a>
+      {brand.companyName}
+    </Link>
   );
 }
