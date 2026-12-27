@@ -348,7 +348,10 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     if (!url) return;
 
     let cancelled = false;
-    fetch(url, { cache: 'no-store' })
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8_000);
+
+    fetch(url, { cache: 'no-store', signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
         const remote = payload?.data?.content;
@@ -356,11 +359,16 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         setContent((prev) => sanitizeRemoteContent(prev, remote));
       })
       .catch(() => {
-        // Silently keep static defaults if CRM API is offline
+        // Silently keep static defaults if CRM API is offline or times out
+      })
+      .finally(() => {
+        window.clearTimeout(timeoutId);
       });
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 

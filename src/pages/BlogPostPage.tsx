@@ -7,7 +7,12 @@ export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const { brand, blogSection } = useSiteContent();
 
-  const decodedSlug = decodeURIComponent(slug || '');
+  let decodedSlug = '';
+  try {
+    decodedSlug = decodeURIComponent(slug || '');
+  } catch {
+    decodedSlug = '';
+  }
   const post = blogSection.items.find(
     (item) => item.status !== 'draft' && item.visible !== false && item.slug === decodedSlug,
   );
